@@ -1,0 +1,79 @@
+# Discord File Sharing Bot
+
+A Discord bot with database storage for file sharing and AI image generation.
+
+## Features
+
+- ✅ **File Upload & Storage**: Users can upload files with descriptions
+- ✅ **Database Tracking**: SQLite database stores file metadata and user info
+- ✅ **File Search & Recall**: Find files by name or retrieve by ID
+- ✅ **User Management**: Users can view and delete their own files
+- ✅ **AI Image Generation**: Generate images using Open Router API
+- ✅ **Persistent Storage**: All data persists between bot restarts
+
+## Setup
+
+1. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+Get API Keys
+
+Discord Bot Token
+Open Router API Key
+Configure Environment
+
+
+cp .env.example .env
+# Edit .env with your tokens
+Run the Bot
+
+
+python bot.py
+Commands
+/upload - Upload a file
+/find - Search for files
+/recall - Get file by ID
+/myfiles - List your files
+/deletefile - Delete your file
+/generate - Generate AI image
+/help - Show all commands
+File Limits
+Max file size: 25MB
+Allowed types: txt, pdf, images, docs, videos, audio, zip
+Files are stored securely with user attribution
+
+
+## 🎯 Usage Examples
+
+**Upload a file:**
+/upload file:document.pdf description:Project documentation
+
+
+
+**Find files:**
+/find project
+
+
+
+**Recall a file:**
+/recall 123
+
+
+
+**Generate an image:**
+/generate prompt:a futuristic city at sunset
+
+
+
+## 🔧 Customization
+
+**Change the AI model:**
+Edit `config.py` and change `OPENROUTER_MODEL` to any supported model like:
+- `black-forest-labs/FLUX.1-dev`
+- `stability-ai/stable-diffusion-xl`
+- `openai/dall-e-3`
+
+**Modify file limits:**
+Adjust `MAX_FILE_SIZE` and `ALLOWED_EXTENSIONS` in `config.py`.
+
+This implementation provides a complete, production-ready Discord bot with all the features you requested. The code is well-structured, includes error handling, and follows Discord.py best practices.
