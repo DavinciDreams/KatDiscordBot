@@ -23,12 +23,13 @@ class Config:
     
     # Allowed file extensions
     ALLOWED_EXTENSIONS = {
-        '.txt', '.pdf', '.jpg', '.jpeg', '.png', '.gif', '.doc', 
-        '.docx', '.ppt', '.pptx', '.mp4', '.mp3', '.wav', '.zip'
+        '.txt', '.pdf', '.jpg', '.jpeg', '.png', '.gif', '.doc',
+        '.docx', '.ppt', '.pptx', '.mp4', '.mp3', '.wav', '.zip',
+        '.vrm', '.glb', '.fbx', '.gltf'
     }
     
-    # Maximum file size (in bytes) - 25MB
-    MAX_FILE_SIZE = 25 * 1024 * 1024
+    # Maximum file size (in bytes) - 100MB
+    MAX_FILE_SIZE = 100 * 1024 * 1024
     
     # Open Router model
     OPENROUTER_MODEL = "black-forest-labs/FLUX.1-schnell"
