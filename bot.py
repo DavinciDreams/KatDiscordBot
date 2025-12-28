@@ -27,7 +27,15 @@ class FileSharingBot(commands.Bot):
             help_command=None
         )
         
-        self.db = DatabaseManager()
+        # Initialize database with error handling
+        try:
+            logger.info("Initializing database connection...")
+            self.db = DatabaseManager()
+            logger.info("Database connection established successfully")
+        except Exception as e:
+            logger.error(f"Failed to initialize database: {e}")
+            raise RuntimeError(f"Database initialization failed: {e}")
+        
         self.session = None
         
         # Ensure file storage directory exists
@@ -37,6 +45,27 @@ class FileSharingBot(commands.Bot):
         """Called when the bot is ready"""
         self.session = aiohttp.ClientSession()
         logger.info("Bot is starting up...")
+        
+        # Perform database health check
+        try:
+            logger.info("Performing database health check...")
+            if self.db.test_connection():
+                logger.info("✅ Database health check passed - connection is healthy")
+                
+                # Initialize database tables if they don't exist
+                try:
+                    self.db.init_database()
+                    logger.info("✅ Database tables initialized successfully")
+                except Exception as e:
+                    logger.error(f"❌ Database table initialization failed: {e}")
+                    raise RuntimeError(f"Database table initialization failed: {e}")
+            else:
+                logger.error("❌ Database health check failed - connection is not healthy")
+                raise RuntimeError("Database health check failed")
+                
+        except Exception as e:
+            logger.error(f"❌ Database health check failed with error: {e}")
+            raise RuntimeError(f"Database health check failed: {e}")
     
     async def close(self):
         """Clean up when bot closes"""
@@ -364,4 +393,15 @@ if __name__ == "__main__":
         logger.error("DISCORD_TOKEN not found in environment variables!")
         exit(1)
     
-    bot.run(Config.DISCORD_TOKEN)
+    try:
+        logger.info("Starting FileSharingBot...")
+        bot.run(Config.DISCORD_TOKEN)
+    except RuntimeError as e:
+        logger.error(f"Bot startup failed: {e}")
+        print(f"\n❌ CRITICAL ERROR: {e}")
+        print("Please check the database configuration and ensure SQLite is accessible.")
+        exit(1)
+    except Exception as e:
+        logger.error(f"Unexpected error during bot startup: {e}")
+        print(f"\n❌ UNEXPECTED ERROR: {e}")
+        exit(1)
